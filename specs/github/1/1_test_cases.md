@@ -119,3 +119,19 @@
 - Expected Result:
 	- The alert `Local agent name cannot have special characters in name` is not displayed because the proposed special-character validation does not reject spaces.
 	- The local agent creation is not blocked by the special-character validation for the space in the name.
+
+### Test Case 9 — Reject imported agent with invalid local agent name
+
+- Preconditions:
+	- Tester can access the application.
+	- An import source is available for an agent named `My@Agent!`.
+- Tags: edge, import-agent, validation
+- Steps:
+	1. Open the application.
+	2. Navigate to the agent import control.
+	3. Select the import source for the agent named `My@Agent!`.
+	4. Attempt to import the agent.
+- Expected Result:
+	- The whole import is rejected without renaming the agent.
+	- An alert is displayed stating `Local agent name cannot have special characters in name`.
+	- Focus returns to the import control.
