@@ -1,260 +1,303 @@
 # Test Cases — Issue #1: Validate Local Agent Name for Special Characters
 
-Source: https://github.com/suraj0312/frontend/issues/1 (issue body "Expected behavior" plus owner answers in comments).
+Source issue: https://github.com/suraj0312/frontend/issues/1
 
-Messages used below:
-- Special-character message: "Local agent name cannot have special characters in name"
-- Length message: "Local agent name cannot exceed 64 characters."
+These cases are based only on the issue's expected behavior and the clarification comments. The issue does not contain a formal Acceptance Criteria section.
 
 ## Test Cases
 
 ## Create Local Agent form
 
-### Test Case 1 — Name with special characters is rejected with alert
+### Test Case 1 — Create is blocked when the name contains special characters
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: negative, happy-path-of-validation, local-agent-name
+	- User is signed in and can access local agent creation.
+- Tags: negative, create-local-agent, local-agent-name
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. In the local agent name field, enter `My@Agent!`.
-	3. Attempt to create the agent.
+	2. Enter `My@Agent!` in the local agent name field.
+	3. Attempt to create the local agent.
 - Expected Result:
 	- An alert is displayed with the text "Local agent name cannot have special characters in name".
-	- The agent is not created.
-	- After the alert, focus returns to the name field.
+	- The local agent is not created.
+	- Focus returns to the name field after the alert.
 
-### Test Case 2 — Each rejected special character triggers the alert
+### Test Case 2 — Special characters from the proposed rule are rejected
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: negative, data-driven, local-agent-name
+	- User is signed in and can access local agent creation.
+- Tags: negative, data-driven, create-local-agent, local-agent-name
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter a name `Agent` followed by one character from the data list below (for example `Agent!`).
-	3. Attempt to create the agent.
-	4. Close the alert, clear the field, and repeat steps 2–3 for every character in the list.
-- Data: `!` `@` `#` `$` `%` `^` `&` `*` `(` `)` `_` `+` `\` `-` `=` `[` `]` `{` `}` `;` `'` `:` `"` `|` `,` `.` `<` `>` `/` `?`
+	2. Enter `Agent!` in the local agent name field.
+	3. Attempt to create the local agent.
+	4. Close the alert.
+	5. Repeat steps 2 through 4 using `Agent@`, `Agent#`, `Agent$`, `Agent%`, `Agent^`, `Agent&`, `Agent*`, `Agent(`, `Agent)`, `Agent_`, `Agent+`, `Agent\`, `Agent-`, `Agent=`, `Agent[`, `Agent]`, `Agent{`, `Agent}`, `Agent;`, `Agent'`, `Agent:`, `Agent"`, `Agent|`, `Agent,`, `Agent.`, `Agent<`, `Agent>`, `Agent/`, and `Agent?`.
 - Expected Result:
-	- For every character, an alert is displayed with the text "Local agent name cannot have special characters in name".
-	- No agent is created for any of them.
-	- `_` and `-` are rejected like the other characters.
+	- Each attempted name is rejected.
+	- Each attempted name displays the alert "Local agent name cannot have special characters in name".
+	- No local agent is created for any attempted name.
+	- `_` and `-` are rejected and trigger the same alert.
 
-### Test Case 3 — Special character at start, middle and end of name
+### Test Case 3 — Special character is rejected at the beginning, middle, or end of the name
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: negative, edge, local-agent-name
+	- User is signed in and can access local agent creation.
+- Tags: negative, edge, create-local-agent, local-agent-name
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter `#Agent`, then attempt to create the agent.
-	3. Close the alert, enter `Ag#ent`, then attempt to create the agent.
-	4. Close the alert, enter `Agent#`, then attempt to create the agent.
+	2. Enter `#Agent` in the local agent name field and attempt to create the local agent.
+	3. Close the alert.
+	4. Enter `Ag#ent` in the local agent name field and attempt to create the local agent.
+	5. Close the alert.
+	6. Enter `Agent#` in the local agent name field and attempt to create the local agent.
 - Expected Result:
-	- Each attempt shows the alert "Local agent name cannot have special characters in name".
-	- No agent is created in any attempt.
+	- Each attempted name is rejected.
+	- Each attempted name displays the alert "Local agent name cannot have special characters in name".
+	- No local agent is created for any attempted name.
 
-### Test Case 4 — Characters outside the listed set are rejected
+### Test Case 4 — Characters outside the proposed regex are rejected
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: negative, edge, data-driven, local-agent-name
+	- User is signed in and can access local agent creation.
+- Tags: negative, edge, data-driven, create-local-agent, local-agent-name
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter a name containing one of these: `Agent~`, ``Agent` ``, `Agenté`, `名前`, `Agent😀`.
-	3. Attempt to create the agent.
-	4. Close the alert and repeat steps 2–3 for each value.
+	2. Enter `Agent~` in the local agent name field and attempt to create the local agent.
+	3. Repeat the attempt with ``Agent` ``, `Agenté`, `名前`, and `Agent😀`.
 - Expected Result:
-	- Each value is rejected.
-	- The agent is not created.
-	- The special-character alert is displayed. (The issue answers say these characters "should be rejected"; the exact message for them was not stated, so the special-character message is assumed. Confirm if different.)
+	- Each attempted name is rejected.
+	- No local agent is created for any attempted name.
 
-### Test Case 5 — Name with only letters and digits is accepted
+### Test Case 5 — Letters and digits are not blocked by special-character validation
 
 - Preconditions:
-	- User is signed in and can open the app.
+	- User is signed in and can access local agent creation.
 	- No local agent named `Agent123` exists.
-- Tags: happy-path, local-agent-name
+- Tags: happy-path, create-local-agent, local-agent-name
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
 	2. Enter `Agent123` in the local agent name field.
-	3. Complete any other required fields on the form.
-	4. Attempt to create the agent.
+	3. Complete any other fields required to create a local agent.
+	4. Attempt to create the local agent.
 - Expected Result:
-	- No special-character alert is displayed.
-	- The agent creation is not blocked by name validation.
+	- The special-character alert is not displayed.
+	- Local agent creation is not blocked by special-character validation.
 
 ### Test Case 6 — Name longer than 64 characters is blocked
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: negative, edge, local-agent-name, length
+	- User is signed in and can access local agent creation.
+- Tags: negative, boundary, create-local-agent, local-agent-name, length
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter a name made of 65 letter characters (for example `a` repeated 65 times).
-	3. Attempt to create the agent.
+	2. Enter a local agent name made of 65 `a` characters.
+	3. Attempt to create the local agent.
 - Expected Result:
 	- Submission is blocked.
 	- The message "Local agent name cannot exceed 64 characters." is displayed.
-	- The agent is not created.
+	- The local agent is not created.
 
-### Test Case 7 — Name of exactly 64 characters is not blocked by length rule
+### Test Case 7 — Name of exactly 64 characters is not blocked by the length rule
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: edge, boundary, local-agent-name, length
+	- User is signed in and can access local agent creation.
+	- No local agent exists with the exact 64-character name used in this test.
+- Tags: edge, boundary, create-local-agent, local-agent-name, length
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter a name made of 64 letter characters (for example `a` repeated 64 times).
-	3. Complete any other required fields on the form.
-	4. Attempt to create the agent.
+	2. Enter a local agent name made of exactly 64 `a` characters.
+	3. Complete any other fields required to create a local agent.
+	4. Attempt to create the local agent.
 - Expected Result:
 	- The message "Local agent name cannot exceed 64 characters." is not displayed.
-	- Submission is not blocked by the length rule.
+	- Local agent creation is not blocked by the length rule.
 
-### Test Case 8 — Name with special character and more than 64 characters shows both messages
-
-- Preconditions:
-	- User is signed in and can open the app.
-- Tags: negative, cross-ac, local-agent-name, length
-- Steps:
-	1. Navigate to the "Create Local Agent" form.
-	2. Enter a name of 65 or more characters that includes `@` (for example `a` repeated 70 times followed by `@`).
-	3. Attempt to create the agent.
-- Expected Result:
-	- Both the message "Local agent name cannot have special characters in name" and the message "Local agent name cannot exceed 64 characters." are displayed.
-	- The agent is not created.
-
-### Test Case 9 — Length limit is counted before trimming
+### Test Case 8 — Name with both a special character and more than 64 characters shows both messages
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: edge, boundary, local-agent-name, length
+	- User is signed in and can access local agent creation.
+- Tags: negative, cross-ac, create-local-agent, local-agent-name, length
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter one space followed by 64 letter characters (65 characters in total, before trimming).
-	3. Attempt to create the agent.
+	2. Enter a name made of 65 `a` characters followed by `@`.
+	3. Attempt to create the local agent.
 - Expected Result:
-	- The length is counted before trimming, so the name counts as 65 characters.
+	- The message "Local agent name cannot have special characters in name" is displayed.
 	- The message "Local agent name cannot exceed 64 characters." is displayed.
-	- Submission is blocked and the agent is not created.
+	- The local agent is not created.
 
-### Test Case 10 — Trimmed value is saved as the agent name
+### Test Case 9 — Length is counted before leading and trailing whitespace is trimmed
 
 - Preconditions:
-	- User is signed in and can open the app.
-	- No local agent named `PaddedAgent` exists.
-- Tags: happy-path, edge, local-agent-name
+	- User is signed in and can access local agent creation.
+- Tags: negative, edge, boundary, create-local-agent, local-agent-name, length
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter `  PaddedAgent  ` (two spaces before and after the name).
-	3. Complete any other required fields on the form.
-	4. Create the agent.
-	5. Open the list of local agents and look at the new agent's name.
+	2. Enter one leading space followed by 64 `a` characters.
+	3. Attempt to create the local agent.
 - Expected Result:
-	- The saved agent name is `PaddedAgent` without leading or trailing spaces.
+	- The name is treated as longer than 64 characters because the length is counted before trimming.
+	- The message "Local agent name cannot exceed 64 characters." is displayed.
+	- The local agent is not created.
+
+### Test Case 10 — Saved local agent name is trimmed
+
+- Preconditions:
+	- User is signed in and can access local agent creation.
+	- No local agent named `PaddedAgent` exists.
+- Tags: happy-path, edge, create-local-agent, local-agent-name
+- Steps:
+	1. Navigate to the "Create Local Agent" form.
+	2. Enter `  PaddedAgent  ` in the local agent name field.
+	3. Complete any other fields required to create a local agent.
+	4. Create the local agent.
+	5. Navigate to the list or detail view where the created local agent name is displayed.
+- Expected Result:
+	- The saved local agent name is `PaddedAgent`.
+	- The saved local agent name does not include the leading or trailing spaces.
 
 ### Test Case 11 — Empty or blank name keeps the existing required-field behavior
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: negative, edge, local-agent-name
+	- User is signed in and can access local agent creation.
+- Tags: negative, edge, create-local-agent, local-agent-name
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Leave the name field empty, then attempt to create the agent.
-	3. Enter only spaces in the name field, then attempt to create the agent.
+	2. Leave the local agent name field empty.
+	3. Attempt to create the local agent.
+	4. Enter only spaces in the local agent name field.
+	5. Attempt to create the local agent again.
 - Expected Result:
-	- The existing required-field message appears, unchanged by this issue. (Its exact text was not provided, so it is not asserted here.)
-	- The agent is not created.
+	- The existing required-field message is unchanged.
+	- The local agent is not created.
 
-### Test Case 12 — Alert is shown again after correcting then re-entering an invalid name
+### Test Case 12 — Repeated invalid create attempts remain blocked
 
 - Preconditions:
-	- User is signed in and can open the app.
-- Tags: negative, repeated-action, local-agent-name
+	- User is signed in and can access local agent creation.
+- Tags: negative, repeated-action, create-local-agent, local-agent-name
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter `My@Agent!` and attempt to create the agent.
-	3. Close the alert.
-	4. Attempt to create the agent again without changing the name.
+	2. Enter `My@Agent!` in the local agent name field.
+	3. Attempt to create the local agent.
+	4. Close the alert.
+	5. Attempt to create the local agent again without changing the name.
 - Expected Result:
-	- The alert "Local agent name cannot have special characters in name" is displayed each time.
-	- No agent is created.
+	- Each attempt displays the alert "Local agent name cannot have special characters in name".
+	- The local agent is not created.
+	- Focus returns to the name field after each alert.
 
-### Test Case 13 — Corrected name is accepted after a rejection
+### Test Case 13 — Corrected name can be submitted after an invalid-name rejection
 
 - Preconditions:
-	- User is signed in and can open the app.
+	- User is signed in and can access local agent creation.
 	- No local agent named `MyAgent` exists.
-- Tags: happy-path, cross-ac, local-agent-name
+- Tags: happy-path, cross-ac, create-local-agent, local-agent-name
 - Steps:
 	1. Navigate to the "Create Local Agent" form.
-	2. Enter `My@Agent!` and attempt to create the agent.
-	3. Close the alert.
-	4. Change the name to `MyAgent`.
-	5. Complete any other required fields and attempt to create the agent.
+	2. Enter `My@Agent!` in the local agent name field.
+	3. Attempt to create the local agent.
+	4. Close the alert.
+	5. Replace the name with `MyAgent`.
+	6. Complete any other fields required to create a local agent.
+	7. Attempt to create the local agent.
 - Expected Result:
-	- The first attempt is rejected with the alert "Local agent name cannot have special characters in name".
-	- The second attempt is not blocked by name validation.
+	- The first attempt displays the alert "Local agent name cannot have special characters in name".
+	- The first attempt does not create a local agent.
+	- The second attempt is not blocked by special-character validation.
 
-## Import
+## Import local agent
 
-### Test Case 14 — Import with an invalid name is rejected as a whole
+### Test Case 14 — Import is rejected when the imported agent name contains special characters
 
 - Preconditions:
-	- User is signed in and can open the app.
-	- An agent import file is available whose agent name contains special characters (for example `My@Agent!`).
+	- User is signed in and can access local agent import.
+	- An import file is available whose local agent name is `My@Agent!`.
 - Tags: negative, import, local-agent-name
 - Steps:
-	1. Navigate to the page where local agents are imported.
-	2. Use the import control to select the prepared import file.
+	1. Navigate to the page or control used to import a local agent.
+	2. Select the import file whose local agent name is `My@Agent!`.
 	3. Start the import.
 - Expected Result:
 	- The whole import is rejected.
-	- The agent name is not changed or renamed automatically.
+	- The imported agent is not renamed automatically.
 	- The alert "Local agent name cannot have special characters in name" is displayed.
 	- Focus returns to the import control.
-	- No agent is created.
+	- No local agent is created from the import.
 
-## Rename / edit existing agent
-
-### Test Case 15 — Renaming an existing agent to a name with special characters is rejected
+### Test Case 15 — Import is rejected when the imported agent name is longer than 64 characters
 
 - Preconditions:
-	- User is signed in and can open the app.
-	- A local agent named `ExistingAgent` exists.
-- Tags: negative, rename, local-agent-name
+	- User is signed in and can access local agent import.
+	- An import file is available whose local agent name is made of 65 `a` characters.
+- Tags: negative, import, local-agent-name, length
 - Steps:
-	1. Navigate to the list of local agents.
+	1. Navigate to the page or control used to import a local agent.
+	2. Select the import file whose local agent name is made of 65 `a` characters.
+	3. Start the import.
+- Expected Result:
+	- The whole import is rejected.
+	- The message "Local agent name cannot exceed 64 characters." is displayed.
+	- No local agent is created from the import.
+
+## Rename or edit existing local agent
+
+### Test Case 16 — Rename is blocked when the new name contains special characters
+
+- Preconditions:
+	- User is signed in and can access local agents.
+	- A local agent named `ExistingAgent` exists.
+- Tags: negative, rename, edit-local-agent, local-agent-name
+- Steps:
+	1. Navigate to the list or detail view for local agents.
 	2. Open the edit or rename option for `ExistingAgent`.
 	3. Change the name to `My@Agent!`.
 	4. Attempt to save the change.
 - Expected Result:
-	- The same validation as on create applies.
+	- The same validation used on create applies to rename or edit.
 	- The alert "Local agent name cannot have special characters in name" is displayed.
-	- The change is not saved and the agent keeps the name `ExistingAgent`.
+	- The change is not saved.
+	- The local agent remains named `ExistingAgent`.
 
-### Test Case 16 — Renaming an existing agent to a name longer than 64 characters is rejected
+### Test Case 17 — Rename is blocked when the new name is longer than 64 characters
 
 - Preconditions:
-	- User is signed in and can open the app.
+	- User is signed in and can access local agents.
 	- A local agent named `ExistingAgent` exists.
-- Tags: negative, rename, local-agent-name, length
+- Tags: negative, rename, edit-local-agent, local-agent-name, length
 - Steps:
-	1. Navigate to the list of local agents.
+	1. Navigate to the list or detail view for local agents.
 	2. Open the edit or rename option for `ExistingAgent`.
-	3. Change the name to 65 letter characters.
+	3. Change the name to 65 `a` characters.
 	4. Attempt to save the change.
 - Expected Result:
-	- The same validation as on create applies.
+	- The same validation used on create applies to rename or edit.
 	- The message "Local agent name cannot exceed 64 characters." is displayed.
 	- The change is not saved.
+	- The local agent remains named `ExistingAgent`.
 
-## Not covered (open or unclear)
+### Test Case 18 — Rename with both a special character and more than 64 characters shows both messages
 
-- Spaces inside a name (for example `My Agent`): the owner said the proposed regex does not reject spaces, and rejection is conditional and undecided.
-- Exact text of the existing required-field message: not provided.
-- Existing agents whose names already contain special characters: question not answered.
-- Exact message shown for characters outside the listed set (`~`, `` ` ``, non-ASCII, emoji): only "should be rejected" was stated.
-- Whether the length message is an alert or inline text: not stated.
-- The issue has no formal Acceptance Criteria section. The "Expected behavior" section and the owner's comment answers were used instead.
+- Preconditions:
+	- User is signed in and can access local agents.
+	- A local agent named `ExistingAgent` exists.
+- Tags: negative, cross-ac, rename, edit-local-agent, local-agent-name, length
+- Steps:
+	1. Navigate to the list or detail view for local agents.
+	2. Open the edit or rename option for `ExistingAgent`.
+	3. Change the name to 65 `a` characters followed by `@`.
+	4. Attempt to save the change.
+- Expected Result:
+	- The same validation used on create applies to rename or edit.
+	- The message "Local agent name cannot have special characters in name" is displayed.
+	- The message "Local agent name cannot exceed 64 characters." is displayed.
+	- The change is not saved.
+	- The local agent remains named `ExistingAgent`.
+
+## Skipped or unclear acceptance details
+
+- Names containing spaces, such as `My Agent`, are not covered because the comments state that the proposed regex does not reject spaces and that rejecting spaces is conditional.
+- The exact text of the required-field message is not asserted because the comments state that the existing message remains unchanged but do not provide the text.
+- Behavior for already-existing local agents that currently have invalid names is not covered because the comments do not state what should happen to those existing records.
+- The display type for "Local agent name cannot exceed 64 characters." is not specified, so the tests assert that the message is displayed without specifying whether it is an alert or inline validation.
