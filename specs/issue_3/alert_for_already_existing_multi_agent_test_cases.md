@@ -5,7 +5,7 @@
 - Preconditions:
 	- The "Create Multi Agent Form" is available.
 	- An agent already exists with the target name.
-- Tags: happy-path, create-multi-agent-form
+- Tags: happy-path, multi-agent
 - Steps:
 	1. Open the "Create Multi Agent Form".
 	2. Enter a name that already exists for another agent.
