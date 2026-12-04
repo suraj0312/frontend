@@ -2,10 +2,10 @@
 
 ### Create Multi Agent Form
 
-### Test Case 1 — Alert when name matches an existing Multi Agent
+### Test Case 1 — Alert when the agent name already exists
 
 - Preconditions:
-	- A Multi Agent named "AgentOne" already exists
+	- An agent named "AgentOne" already exists
 - Tags: happy-path, duplicate-name, create-multi-agent
 - Steps:
 	1. Open the "Create Multi Agent Form".
@@ -16,35 +16,7 @@
 	- A window alert is displayed with the message "Agent with given name already exist, use different name."
 	- The duplicate agent is not created.
 
-### Test Case 2 — Alert when name matches an existing Local Agent
-
-- Preconditions:
-	- A Local Agent named "AgentOne" already exists
-- Tags: negative, cross-agent-type, duplicate-name, create-multi-agent
-- Steps:
-	1. Open the "Create Multi Agent Form".
-	2. Enter "AgentOne" in the agent name field.
-	3. Fill in the other fields of the form.
-	4. Submit the form to create the agent.
-- Expected Result:
-	- A window alert is displayed with the message "Agent with given name already exist, use different name."
-	- The duplicate agent is not created.
-
-### Test Case 3 — Alert when name matches an existing A2A Agent
-
-- Preconditions:
-	- An A2A Agent named "AgentOne" already exists
-- Tags: negative, cross-agent-type, duplicate-name, create-multi-agent
-- Steps:
-	1. Open the "Create Multi Agent Form".
-	2. Enter "AgentOne" in the agent name field.
-	3. Fill in the other fields of the form.
-	4. Submit the form to create the agent.
-- Expected Result:
-	- A window alert is displayed with the message "Agent with given name already exist, use different name."
-	- The duplicate agent is not created.
-
-### Test Case 4 — Alert when both name and URL match an existing agent
+### Test Case 2 — Alert when both name and URL match an existing agent
 
 - Preconditions:
 	- An agent named "AgentOne" with URL "http://example.com/agent" already exists
@@ -58,7 +30,7 @@
 	- A window alert is displayed with the message "Agent with given name already exist, use different name."
 	- The duplicate agent is not created.
 
-### Test Case 5 — Repeat submission with an existing name
+### Test Case 3 — Repeat submission with an existing name
 
 - Preconditions:
 	- An agent named "AgentOne" already exists
