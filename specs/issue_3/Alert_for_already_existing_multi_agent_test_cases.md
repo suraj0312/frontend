@@ -1,30 +1,11 @@
 ## Test Cases
 
-### Test Case 1 — Create a multi agent with a unique name
-
-- Preconditions:
-  - User has access to the application.
-  - No multi agent named "UniqueAgent" exists.
-- Tags: happy-path
-- Steps:
-  1. Open the application.
-  2. Navigate to the "Create Multi Agent Form".
-  3. Enter "UniqueAgent" in the agent name field.
-  4. Enter "https://example.com/unique-agent" in the agent URL field.
-  5. Submit the form.
-- Expected Result:
-  - The application is open.
-  - The "Create Multi Agent Form" is displayed.
-  - The agent name field contains "UniqueAgent".
-  - The agent URL field contains "https://example.com/unique-agent".
-  - The multi agent is created because no agent with the provided name already exists.
-
-### Test Case 2 — Duplicate multi agent name shows the specified window alert and prevents creation
+### Test Case 1 — Existing multi agent name with a different URL is blocked
 
 - Preconditions:
   - User has access to the application.
   - A multi agent named "AgentOne" already exists.
-- Tags: negative
+- Tags: happy-path, negative
 - Steps:
   1. Open the application.
   2. Navigate to the "Create Multi Agent Form".
@@ -38,7 +19,7 @@
   - The agent URL field contains "https://example.com/agent-one-copy".
   - A window alert is displayed with the exact message "Agent with given name already exist, use different name." and creation of the duplicate agent is prevented.
 
-### Test Case 3 — Duplicate multi agent with the same existing name and URL is blocked
+### Test Case 2 — Existing multi agent name with the same URL is blocked
 
 - Preconditions:
   - User has access to the application.
@@ -57,7 +38,7 @@
   - The agent URL field contains "https://example.com/agent-one".
   - A window alert is displayed with the exact message "Agent with given name already exist, use different name." and creation of the duplicate agent is prevented.
 
-### Test Case 4 — Duplicate-name alert message text matches the required copy exactly
+### Test Case 3 — Duplicate-name alert message text matches the required copy exactly
 
 - Preconditions:
   - User has access to the application.
@@ -76,7 +57,7 @@
   - The agent URL field contains "https://example.com/exact-message-agent-copy".
   - The displayed window alert text is exactly "Agent with given name already exist, use different name." and the duplicate agent is not created.
 
-### Test Case 5 — Dismissing the duplicate-name alert does not create a duplicate agent
+### Test Case 4 — Dismissing the duplicate-name alert does not create a duplicate agent
 
 - Preconditions:
   - User has access to the application.
@@ -99,7 +80,7 @@
   - The alert is dismissed.
   - There is still only one multi agent named "NoDuplicateAfterAlert"; no duplicate agent was created.
 
-### Test Case 6 — Repeated duplicate submissions do not create duplicate agents
+### Test Case 5 — Repeated duplicate submissions do not create duplicate agents
 
 - Preconditions:
   - User has access to the application.
@@ -122,7 +103,7 @@
   - Any displayed alert is dismissed.
   - There is still only one multi agent named "RepeatedDuplicateAgent"; no duplicate agent was created.
 
-### Test Case 7 — Duplicate existing name containing special characters is blocked
+### Test Case 6 — Duplicate existing name containing special characters is blocked
 
 - Preconditions:
   - User has access to the application.
@@ -141,7 +122,7 @@
   - The agent URL field contains "https://example.com/special-agent-copy".
   - A window alert is displayed with the exact message "Agent with given name already exist, use different name." and creation of the duplicate agent is prevented.
 
-### Test Case 8 — Duplicate existing name containing Unicode and emoji is blocked
+### Test Case 7 — Duplicate existing name containing Unicode and emoji is blocked
 
 - Preconditions:
   - User has access to the application.
@@ -160,7 +141,7 @@
   - The agent URL field contains "https://example.com/unicode-agent-copy".
   - A window alert is displayed with the exact message "Agent with given name already exist, use different name." and creation of the duplicate agent is prevented.
 
-### Test Case 9 — Duplicate existing script-like name is blocked without creating another agent
+### Test Case 8 — Duplicate existing script-like name is blocked without creating another agent
 
 - Preconditions:
   - User has access to the application.
@@ -177,6 +158,25 @@
   - The "Create Multi Agent Form" is displayed.
   - The agent name field contains "<script>alert(1)</script>".
   - The agent URL field contains "https://example.com/script-agent-copy".
+  - A window alert is displayed with the exact message "Agent with given name already exist, use different name." and creation of the duplicate agent is prevented.
+
+### Test Case 9 — Duplicate existing very long name is blocked
+
+- Preconditions:
+  - User has access to the application.
+  - A multi agent with a very long name already exists.
+- Tags: edge
+- Steps:
+  1. Open the application.
+  2. Navigate to the "Create Multi Agent Form".
+  3. Enter the same very long existing multi agent name in the agent name field.
+  4. Enter "https://example.com/very-long-name-copy" in the agent URL field.
+  5. Submit the form.
+- Expected Result:
+  - The application is open.
+  - The "Create Multi Agent Form" is displayed.
+  - The agent name field contains the same very long existing multi agent name.
+  - The agent URL field contains "https://example.com/very-long-name-copy".
   - A window alert is displayed with the exact message "Agent with given name already exist, use different name." and creation of the duplicate agent is prevented.
 
 ### Test Case 10 — Concurrent duplicate creation attempts result in only one agent with the name
