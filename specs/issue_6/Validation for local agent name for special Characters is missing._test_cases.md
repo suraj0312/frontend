@@ -299,3 +299,103 @@
   - The name `Agent_123 Test` is accepted because English letters, digits, spaces, and underscore are allowed.
   - The other required fields accept valid values.
   - The special-character alert is not displayed for `Agent_123 Test`, and local agent creation is not prevented by the special-character validation.
+
+### Test Case 16 — Reject local agent name containing a plus sign
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agent+Test` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `Agent+Test`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because plus signs are rejected.
+
+### Test Case 17 — Reject local agent name containing a tab character
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Paste a local agent name containing a tab character between words, such as `Agent<TAB>Test`, into the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains the pasted value with a tab character between `Agent` and `Test`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because only English letters, digits, spaces, and underscore are allowed.
+
+### Test Case 18 — Reject local agent name with valid characters plus an accented character
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agent_123 Agént` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `Agent_123 Agént`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because non-English letters are rejected even when the rest of the name uses allowed characters.
+
+### Test Case 19 — Reject local agent name containing right-to-left non-English letters
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `وكيل` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `وكيل`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because non-English letters are rejected.
+
+### Test Case 20 — Reject local agent name containing a newline from pasted input
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Paste a local agent name containing a newline, such as `Agent\nTest`, into the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains the pasted value with a newline between `Agent` and `Test`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because only English letters, digits, spaces, and underscore are allowed.
