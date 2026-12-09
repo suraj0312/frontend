@@ -1,169 +1,301 @@
 ## Test Cases
 
-### Test Case 1 — Create Local Agent rejects the documented special-character name example
+### Test Case 1 — Create local agent with English letters only
 
 - Preconditions:
-  - The application is available from a stable entry URL.
-  - The tester has access to any account or local environment state required to open the "Create Local Agent" form.
-  - No local agent named "My@Agent!" exists before the test begins.
-- Tags: happy-path, negative
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No existing local agent data state is required beyond what is normally needed to create a local agent.
+- Tags: happy-path
 - Steps:
-  1. Open the application entry URL.
-  2. Sign in if authentication is required by the environment.
-  3. Navigate to the "Create Local Agent" form.
-  4. Enter "My@Agent!" in the local agent name input.
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `MyAgent` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
   5. Attempt to create the local agent.
-  6. Dismiss the alert if it is displayed.
-  7. Check the local agent list or current creation flow state for "My@Agent!".
 - Expected Result:
-  - The application entry page is displayed.
-  - The authenticated application area is displayed if sign-in is required.
+  - The application opens successfully.
   - The "Create Local Agent" form is displayed.
-  - The local agent name input contains "My@Agent!".
-  - A window alert is displayed with the exact message "Local agent name cannot have special characters in name", and local agent creation is halted.
-  - The alert is dismissed and the user remains in a state where the invalid local agent has not been created.
-  - No local agent named "My@Agent!" is created.
+  - The name `MyAgent` is accepted because English letters are allowed.
+  - The other required fields accept valid values.
+  - The special-character alert is not displayed for `MyAgent`, and local agent creation is not prevented by the special-character validation.
 
-### Test Case 2 — Create Local Agent rejects a name with a special character at the beginning
+### Test Case 2 — Create local agent with English letters and digits
 
 - Preconditions:
-  - The application is available from a stable entry URL.
-  - The tester has access to any account or local environment state required to open the "Create Local Agent" form.
-  - No local agent named "@MyAgent" exists before the test begins.
-- Tags: edge, negative
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No existing local agent data state is required beyond what is normally needed to create a local agent.
+- Tags: happy-path, edge
 - Steps:
-  1. Open the application entry URL.
-  2. Sign in if authentication is required by the environment.
-  3. Navigate to the "Create Local Agent" form.
-  4. Enter "@MyAgent" in the local agent name input.
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agent123` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
   5. Attempt to create the local agent.
-  6. Dismiss the alert if it is displayed.
-  7. Check the local agent list or current creation flow state for "@MyAgent".
 - Expected Result:
-  - The application entry page is displayed.
-  - The authenticated application area is displayed if sign-in is required.
+  - The application opens successfully.
   - The "Create Local Agent" form is displayed.
-  - The local agent name input contains "@MyAgent".
-  - A window alert is displayed with the exact message "Local agent name cannot have special characters in name", and local agent creation is halted.
-  - The alert is dismissed and the user remains in a state where the invalid local agent has not been created.
-  - No local agent named "@MyAgent" is created.
+  - The name `Agent123` is accepted because English letters and digits are allowed.
+  - The other required fields accept valid values.
+  - The special-character alert is not displayed for `Agent123`, and local agent creation is not prevented by the special-character validation.
 
-### Test Case 3 — Create Local Agent rejects a name with a special character at the end
+### Test Case 3 — Create local agent with underscore in the name
 
 - Preconditions:
-  - The application is available from a stable entry URL.
-  - The tester has access to any account or local environment state required to open the "Create Local Agent" form.
-  - No local agent named "MyAgent!" exists before the test begins.
-- Tags: edge, negative
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No existing local agent data state is required beyond what is normally needed to create a local agent.
+- Tags: happy-path, edge
 - Steps:
-  1. Open the application entry URL.
-  2. Sign in if authentication is required by the environment.
-  3. Navigate to the "Create Local Agent" form.
-  4. Enter "MyAgent!" in the local agent name input.
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `my_agent` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
   5. Attempt to create the local agent.
-  6. Dismiss the alert if it is displayed.
-  7. Check the local agent list or current creation flow state for "MyAgent!".
 - Expected Result:
-  - The application entry page is displayed.
-  - The authenticated application area is displayed if sign-in is required.
+  - The application opens successfully.
   - The "Create Local Agent" form is displayed.
-  - The local agent name input contains "MyAgent!".
-  - A window alert is displayed with the exact message "Local agent name cannot have special characters in name", and local agent creation is halted.
-  - The alert is dismissed and the user remains in a state where the invalid local agent has not been created.
-  - No local agent named "MyAgent!" is created.
+  - The name `my_agent` is accepted because underscore is an allowed character.
+  - The other required fields accept valid values.
+  - The special-character alert is not displayed for `my_agent`, and local agent creation is not prevented by the special-character validation.
 
-### Test Case 4 — Create Local Agent rejects a name made only of documented special characters
+### Test Case 4 — Create local agent with spaces in the name
 
 - Preconditions:
-  - The application is available from a stable entry URL.
-  - The tester has access to any account or local environment state required to open the "Create Local Agent" form.
-  - No local agent named "!!!" exists before the test begins.
-- Tags: edge, negative
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No existing local agent data state is required beyond what is normally needed to create a local agent.
+- Tags: happy-path, edge
 - Steps:
-  1. Open the application entry URL.
-  2. Sign in if authentication is required by the environment.
-  3. Navigate to the "Create Local Agent" form.
-  4. Enter "!!!" in the local agent name input.
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `My Agent` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
   5. Attempt to create the local agent.
-  6. Dismiss the alert if it is displayed.
-  7. Check the local agent list or current creation flow state for "!!!".
 - Expected Result:
-  - The application entry page is displayed.
-  - The authenticated application area is displayed if sign-in is required.
+  - The application opens successfully.
   - The "Create Local Agent" form is displayed.
-  - The local agent name input contains "!!!".
-  - A window alert is displayed with the exact message "Local agent name cannot have special characters in name", and local agent creation is halted.
-  - The alert is dismissed and the user remains in a state where the invalid local agent has not been created.
-  - No local agent named "!!!" is created.
+  - The name `My Agent` is accepted because spaces are allowed.
+  - The other required fields accept valid values.
+  - The special-character alert is not displayed for `My Agent`, and local agent creation is not prevented by the special-character validation.
 
-### Test Case 5 — Create Local Agent rejects a very long name containing a documented special character
+### Test Case 5 — Reject local agent name containing at-sign and exclamation mark
 
 - Preconditions:
-  - The application is available from a stable entry URL.
-  - The tester has access to any account or local environment state required to open the "Create Local Agent" form.
-  - No local agent exists with the exact long name used in this test.
-- Tags: edge, adversarial, negative
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative
 - Steps:
-  1. Open the application entry URL.
-  2. Sign in if authentication is required by the environment.
-  3. Navigate to the "Create Local Agent" form.
-  4. Enter a very long local agent name that includes "@", such as "AgentAgentAgentAgentAgentAgentAgentAgentAgentAgent@".
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `My@Agent!` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
   5. Attempt to create the local agent.
-  6. Dismiss the alert if it is displayed.
-  7. Check the local agent list or current creation flow state for the entered long name.
 - Expected Result:
-  - The application entry page is displayed.
-  - The authenticated application area is displayed if sign-in is required.
+  - The application opens successfully.
   - The "Create Local Agent" form is displayed.
-  - The local agent name input contains the entered long name.
-  - A window alert is displayed with the exact message "Local agent name cannot have special characters in name", and local agent creation is halted.
-  - The alert is dismissed and the user remains in a state where the invalid local agent has not been created.
-  - No local agent is created with the entered long name.
+  - The name field contains `My@Agent!`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented.
 
-### Test Case 6 — Correcting the invalid name after the alert allows the user to proceed without the special-character alert
+### Test Case 6 — Reject local agent name containing a hyphen
 
 - Preconditions:
-  - The application is available from a stable entry URL.
-  - The tester has access to any account or local environment state required to open the "Create Local Agent" form.
-  - No local agent named "My@Agent!" exists before the test begins.
-- Tags: cross-ac, edge
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
 - Steps:
-  1. Open the application entry URL.
-  2. Sign in if authentication is required by the environment.
-  3. Navigate to the "Create Local Agent" form.
-  4. Enter "My@Agent!" in the local agent name input.
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `my-agent` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
   5. Attempt to create the local agent.
-  6. Dismiss the alert if it is displayed.
-  7. Replace the local agent name with "MyAgent".
-  8. Attempt to create the local agent again.
 - Expected Result:
-  - The application entry page is displayed.
-  - The authenticated application area is displayed if sign-in is required.
+  - The application opens successfully.
   - The "Create Local Agent" form is displayed.
-  - The local agent name input contains "My@Agent!".
-  - A window alert is displayed with the exact message "Local agent name cannot have special characters in name", and local agent creation is halted.
-  - The alert is dismissed and the invalid local agent has not been created.
-  - The local agent name input contains "MyAgent".
-  - The special-character alert is not displayed for "MyAgent" because the name no longer contains the documented special characters from the issue example.
+  - The name field contains `my-agent`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because hyphens are rejected.
 
-### Test Case 7 — Rapid repeated create attempts with an invalid name do not create the local agent
+### Test Case 7 — Reject local agent name containing a period
 
 - Preconditions:
-  - The application is available from a stable entry URL.
-  - The tester has access to any account or local environment state required to open the "Create Local Agent" form.
-  - No local agent named "My@Agent!" exists before the test begins.
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `agent.v2` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `agent.v2`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because periods are rejected.
+
+### Test Case 8 — Reject local agent name containing a non-English accented letter
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agént` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `Agént`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because non-English letters are rejected.
+
+### Test Case 9 — Reject local agent name containing Japanese characters
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `エージェント` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `エージェント`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because non-English letters are rejected.
+
+### Test Case 10 — Reject local agent name containing symbols not listed in the original proposed regex
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agent~Test` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `Agent~Test`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because symbols other than English letters, digits, spaces, and underscore are rejected.
+
+### Test Case 11 — Reject local agent name containing script-like input
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
 - Tags: adversarial, negative
 - Steps:
-  1. Open the application entry URL.
-  2. Sign in if authentication is required by the environment.
-  3. Navigate to the "Create Local Agent" form.
-  4. Enter "My@Agent!" in the local agent name input.
-  5. Attempt to create the local agent more than once in rapid succession, dismissing any blocking alert as needed between attempts.
-  6. Check the local agent list or current creation flow state for "My@Agent!".
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `<script>alert(1)</script>` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
 - Expected Result:
-  - The application entry page is displayed.
-  - The authenticated application area is displayed if sign-in is required.
+  - The application opens successfully.
   - The "Create Local Agent" form is displayed.
-  - The local agent name input contains "My@Agent!".
-  - Each create attempt with the invalid name displays a window alert with the exact message "Local agent name cannot have special characters in name", and local agent creation is halted.
-  - No local agent named "My@Agent!" is created.
+  - The name field contains `<script>alert(1)</script>`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because symbols outside the allowed character list are rejected.
+
+### Test Case 12 — Reject local agent name containing SQL-like punctuation
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: adversarial, negative
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agent'; DROP TABLE agents;--` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `Agent'; DROP TABLE agents;--`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because punctuation outside the allowed character list is rejected.
+
+### Test Case 13 — Reject local agent name containing emoji
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agent😀` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `Agent😀`.
+  - The other required fields accept valid values.
+  - An alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented because characters outside English letters, digits, spaces, and underscore are rejected.
+
+### Test Case 14 — Prevent local agent creation on repeated submission with invalid name
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No local agent with the test name needs to exist before the test.
+- Tags: negative, adversarial
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agent#1` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent multiple times in quick succession.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name field contains `Agent#1`.
+  - The other required fields accept valid values.
+  - Each submission attempt is blocked by the validation, an alert is displayed stating `Local agent name cannot have special characters in name`, and local agent creation is prevented.
+
+### Test Case 15 — Allow mixed valid characters in one local agent name
+
+- Preconditions:
+  - The application is available in a test environment.
+  - The tester has access to the Create Local Agent form.
+  - No existing local agent data state is required beyond what is normally needed to create a local agent.
+- Tags: happy-path, edge
+- Steps:
+  1. Open the application in the test environment.
+  2. Navigate to the "Create Local Agent" form.
+  3. Enter `Agent_123 Test` in the local agent name input field.
+  4. Complete any other required fields with valid values, if present.
+  5. Attempt to create the local agent.
+- Expected Result:
+  - The application opens successfully.
+  - The "Create Local Agent" form is displayed.
+  - The name `Agent_123 Test` is accepted because English letters, digits, spaces, and underscore are allowed.
+  - The other required fields accept valid values.
+  - The special-character alert is not displayed for `Agent_123 Test`, and local agent creation is not prevented by the special-character validation.
