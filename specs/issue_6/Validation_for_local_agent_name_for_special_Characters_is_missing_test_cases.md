@@ -259,3 +259,83 @@
   - The "Create Local Agent" form is displayed.
   - The entered name contains a comma, which is outside the allowed character list.
   - The alert "Local agent name cannot have special characters in name" is displayed, and local agent creation is prevented.
+
+### Test Case 14 — Create local agent with combined allowed character types
+
+- Preconditions:
+  - Covers Acceptance Criteria #1 — happy path: English letters, digits, spaces, and underscore are explicitly allowed in local agent names.
+  - A user account with permission to create a local agent exists.
+  - Any other required Create Local Agent form fields can be populated with valid values.
+- Tags: happy-path, edge
+- Steps:
+  1. Open the application URL from a clean browser session.
+  2. Sign in with a user account that can create local agents, if authentication is required.
+  3. Navigate to the "Create Local Agent" form.
+  4. Enter `Agent_123 QA` in the local agent name input and populate any other required fields with valid values.
+  5. Submit the form to create the local agent.
+- Expected Result:
+  - The application opens successfully from a clean browser session.
+  - The user is authenticated and can access local agent creation functionality.
+  - The "Create Local Agent" form is displayed.
+  - The name `Agent_123 QA` is accepted because it contains only English letters, digits, spaces, and underscore.
+  - The alert "Local agent name cannot have special characters in name" is not displayed, and local agent creation is not prevented by the special-character validation.
+
+### Test Case 15 — Reject local agent name containing tilde and backtick symbols
+
+- Preconditions:
+  - Covers Acceptance Criteria #1 — negative: other symbols outside English letters, digits, spaces, and underscore must be rejected.
+  - A user account with permission to create a local agent exists.
+  - Any other required Create Local Agent form fields can be populated with valid values.
+- Tags: negative, edge
+- Steps:
+  1. Open the application URL from a clean browser session.
+  2. Sign in with a user account that can create local agents, if authentication is required.
+  3. Navigate to the "Create Local Agent" form.
+  4. Enter `Agent~Name` in the local agent name input and populate any other required fields with valid values.
+  5. Submit the form to create the local agent.
+- Expected Result:
+  - The application opens successfully from a clean browser session.
+  - The user is authenticated and can access local agent creation functionality.
+  - The "Create Local Agent" form is displayed.
+  - The entered name contains a tilde symbol, which is outside the allowed character list.
+  - The alert "Local agent name cannot have special characters in name" is displayed, and local agent creation is prevented.
+
+### Test Case 16 — Reject local agent name containing slash and backslash symbols
+
+- Preconditions:
+  - Covers Acceptance Criteria #1 — negative: other symbols outside English letters, digits, spaces, and underscore must be rejected.
+  - A user account with permission to create a local agent exists.
+  - Any other required Create Local Agent form fields can be populated with valid values.
+- Tags: negative, edge
+- Steps:
+  1. Open the application URL from a clean browser session.
+  2. Sign in with a user account that can create local agents, if authentication is required.
+  3. Navigate to the "Create Local Agent" form.
+  4. Enter `Agent/Name\Test` in the local agent name input and populate any other required fields with valid values.
+  5. Submit the form to create the local agent.
+- Expected Result:
+  - The application opens successfully from a clean browser session.
+  - The user is authenticated and can access local agent creation functionality.
+  - The "Create Local Agent" form is displayed.
+  - The entered name contains slash and backslash symbols, which are outside the allowed character list.
+  - The alert "Local agent name cannot have special characters in name" is displayed, and local agent creation is prevented.
+
+### Test Case 17 — Prevent repeated creation attempts for an invalid special-character name
+
+- Preconditions:
+  - Covers Acceptance Criteria #1 — adversarial: local agent creation must remain prevented when the submitted name contains special characters.
+  - A user account with permission to create a local agent exists.
+  - Any other required Create Local Agent form fields can be populated with valid values.
+- Tags: adversarial, negative
+- Steps:
+  1. Open the application URL from a clean browser session.
+  2. Sign in with a user account that can create local agents, if authentication is required.
+  3. Navigate to the "Create Local Agent" form.
+  4. Enter `Repeated@Agent` in the local agent name input and populate any other required fields with valid values.
+  5. Submit the form to create the local agent multiple times in quick succession.
+- Expected Result:
+  - The application opens successfully from a clean browser session.
+  - The user is authenticated and can access local agent creation functionality.
+  - The "Create Local Agent" form is displayed.
+  - The entered name contains a special character.
+  - The alert "Local agent name cannot have special characters in name" is displayed, and local agent creation is prevented for each creation attempt.
